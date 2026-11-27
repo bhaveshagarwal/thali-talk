@@ -23,6 +23,8 @@ If the mic is blocked or unavailable, select **Try sample recording**, then **Tr
 
 Browser recording needs localhost or an HTTPS origin. If Firefox blocks the mic, **Reload and retry microphone** starts a fresh chat and asks again. If Firefox saved the block, click the permissions icon beside the address and clear **Use the microphone**, then tap the mic. You can also cancel a pending request or use typed input and samples while waiting. The app records short clips only while listening and discards audio after processing. When hosted, audio goes to that instance for transcription.
 
+If you’ve allowed the microphone on the site but the browser still can’t find it, check your device’s microphone permissions and try **Retry microphone**. On macOS, go to **System Settings → Privacy & Security → Microphone** and check that your browser is enabled. You can check the input device under **System Settings → Sound → Input**.
+
 ## What Thali Talk supports
 
 - One dinner for 1–8 people, using a curated catalog of 11 vegetarian Indian dishes. The app ranks dishes by how many pantry ingredients they use and lists extras separately.

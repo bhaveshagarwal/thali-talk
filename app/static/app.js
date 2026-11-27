@@ -409,19 +409,23 @@ function reloadAndRetryMicrophone() {
   window.location.reload();
 }
 
-function showMicrophoneHelp(message, { reload = false } = {}) {
+function showMicrophoneHelp(message, { reload = false, steps } = {}) {
   report(message, true);
   const controls = makeElement("div", "", "mic-recovery");
   const retry = makeElement("button", reload ? "Reload and retry microphone" : "Retry microphone", "secondary");
   retry.type = "button";
   retry.addEventListener("click", reload ? reloadAndRetryMicrophone : toggleMic);
-  const steps = isDesktopFirefox
+  const permissionSteps = isDesktopFirefox
     ? "If Firefox still shows a block, click the permissions icon beside the web address and click × next to Use the microphone. Then tap the microphone in chat."
     : "If the browser has saved a block, open the site controls beside the web address and set Microphone to Allow or Ask.";
   if (reload) controls.append(makeElement("p", "Reloading starts a fresh chat and asks for the microphone again."));
-  controls.append(makeElement("p", steps), retry);
+  controls.append(makeElement("p", steps ?? permissionSteps), retry);
   ui.reply.append(controls);
   revealMessage(ui.reply);
+}
+
+function isMicrophoneDeviceError(error) {
+  return ["NotFoundError", "OverconstrainedError", "NotReadableError", "AbortError"].includes(error.name);
 }
 
 function microphoneError(error) {
@@ -429,10 +433,31 @@ function microphoneError(error) {
     showMicrophoneHelp("Microphone access is blocked. You can retry, use a sample recording, or type.", {
       reload: isDesktopFirefox,
     });
-  } else if (error.name === "NotFoundError") {
-    report("No microphone was found. Try the sample recording.", true);
+  } else if (isMicrophoneDeviceError(error)) {
+    const missing = error.name === "NotFoundError" || error.name === "OverconstrainedError";
+    const steps = navigator.userAgent.includes("Macintosh")
+      ? "Check System Settings → Privacy & Security → Microphone for your browser, then check that your microphone appears under Sound → Input. Tap Retry microphone."
+      : "In your device’s sound settings, choose a microphone and check that your browser has microphone access. Then retry.";
+    showMicrophoneHelp(missing
+      ? "Your browser couldn’t find a microphone. You can still use a sample recording or type."
+      : "Your browser found a microphone but couldn’t open it. Close any other app using it and retry.", { steps });
   } else {
     report("The microphone could not start. Check your device or try the sample recording.", true);
+  }
+}
+
+async function openMicrophone(isCurrent) {
+  const media = navigator.mediaDevices;
+  try {
+    return await media.getUserMedia({ audio: true });
+  } catch (error) {
+    if (!isMicrophoneDeviceError(error) || !isCurrent()) throw error;
+    // Browsers may omit device IDs until the site has microphone permission.
+    const devices = await media.enumerateDevices().catch(() => []);
+    const input = devices.find(({ kind, deviceId }) =>
+      kind === "audioinput" && deviceId && deviceId !== "default" && deviceId !== "communications");
+    if (!input || !isCurrent()) throw error;
+    return media.getUserMedia({ audio: { deviceId: { exact: input.deviceId } } });
   }
 }
 
@@ -462,6 +487,7 @@ async function toggleMic() {
   unlockSpeech();
   const version = state.version;
   const attempt = ++state.micAttempt;
+  const isCurrent = () => version === state.version && attempt === state.micAttempt;
   let request;
   let stream;
   if (ui.reply.querySelector(".mic-recovery")) ui.reply.hidden = true;
@@ -474,20 +500,19 @@ async function toggleMic() {
     showMicrophoneHelp("The browser is still waiting for a microphone decision. You can keep typing or use a sample.", { reload: true });
   }, PERMISSION_WAIT_LIMIT);
   try {
-    request = navigator.mediaDevices.getUserMedia({
-      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
-    });
+    request = openMicrophone(isCurrent);
     state.permissionRequest = request;
     stream = await request;
-    if (version !== state.version || attempt !== state.micAttempt) {
+    if (!isCurrent()) {
       stream.getTracks().forEach((track) => track.stop());
       return;
     }
+    if (!stream.getAudioTracks().some((track) => track.readyState === "live")) {
+      throw new DOMException("No live audio track", "NotFoundError");
+    }
     const formats = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/mp4"];
     const mimeType = formats.find((format) => MediaRecorder.isTypeSupported(format));
-    const recorder = new MediaRecorder(stream, {
-      ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 48_000,
-    });
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
     const chunks = [];
     let failed = false;
     recorder.addEventListener("dataavailable", (event) => {
@@ -513,7 +538,7 @@ async function toggleMic() {
     report("Listening. Press the microphone again when you finish.");
   } catch (error) {
     stream?.getTracks().forEach((track) => track.stop());
-    if (version !== state.version || attempt !== state.micAttempt) return;
+    if (!isCurrent()) return;
     leaveRecording();
     phase("ready");
     microphoneError(error);
