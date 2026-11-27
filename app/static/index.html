@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b40">
+  <title>Thali Talk</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <main class="chat" aria-label="Thali Talk dinner assistant">
+    <header class="chat-header">
+      <div class="identity">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <div>
+          <h1>Thali Talk</h1>
+          <p>Vegetarian dinner assistant</p>
+        </div>
+      </div>
+      <button id="reset" class="header-button" type="button" hidden>Start over</button>
+    </header>
+    <section id="chat-log" class="chat-log" aria-label="Dinner conversation" tabindex="0">
+      <div class="messages">
+        <div class="bubble assistant welcome">
+          <h2>What’s for dinner?</h2>
+          <p>Say what you have and what to skip. I’ll suggest Indian vegetarian dishes you can cook tonight.</p>
+        </div>
+        <div id="history"></div>
+        <div id="transcript" class="bubble outgoing" hidden>
+          <span id="transcript-label">What I heard</span>
+          <p id="transcript-text"></p>
+          <button id="edit-transcript" type="button" class="plain" hidden>Edit transcript</button>
+        </div>
+        <section id="results" class="bubble assistant results" aria-labelledby="results-title" hidden>
+          <h2 id="results-title">Dinner options</h2>
+          <p id="constraints" class="constraints"></p>
+          <ol id="options" class="options"></ol>
+        </section>
+        <article id="recipe" class="bubble assistant recipe" aria-labelledby="recipe-title" hidden>
+          <div class="recipe-header">
+            <div><h2 id="recipe-title" tabindex="-1"></h2><p id="recipe-meta"></p><p id="recipe-nutrition"></p></div>
+            <div class="recipe-actions">
+              <button id="read-recipe" type="button" class="secondary">Read recipe aloud</button>
+              <button id="stop-reading" type="button" class="secondary stop-reading" hidden>Stop reading</button>
+              <button id="copy" type="button" class="secondary">Copy recipe</button>
+            </div>
+          </div>
+          <div class="recipe-body">
+            <section><h3>Ingredients</h3><ul id="ingredients"></ul></section>
+            <section><h3>Method</h3><ol id="steps"></ol></section>
+          </div>
+        </article>
+        <div id="reply" class="bubble assistant" role="status" hidden></div>
+      </div>
+    </section>
+    <section class="composer" aria-label="Send a dinner request">
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="compose-row">
+        <div class="compose-copy">
+          <h2 id="prompt">Speak your dinner request</h2>
+          <p id="example">“Dinner for two. We have paneer and palak. No onion or garlic.”</p>
+        </div>
+        <button id="mic" class="mic" type="button" aria-label="Start recording" aria-pressed="false">
+          <span class="mic-icon" aria-hidden="true"></span><span class="stop-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="compose-controls">
+        <button id="sample" class="plain" type="button">Try sample recording</button>
+        <details id="typing">
+          <summary>Type instead</summary>
+          <form id="text-form">
+            <label for="text-input" class="sr-only">Dinner request or option number</label>
+            <input id="text-input" name="text" type="text" maxlength="420" placeholder="Ingredients, exclusions or an option number" required>
+            <button class="secondary" type="submit">Send</button>
+          </form>
+        </details>
+        <label class="language">Speech <select id="language"><option value="en">English</option><option value="hi">Hindi / Hinglish</option></select></label>
+        <label class="sound"><input id="sound" type="checkbox" checked> Read replies aloud</label>
+      </div>
+    </section>
+    <footer>Nutrition is estimated. Audio is discarded after transcription.</footer>
+    <noscript>This app needs JavaScript to record speech and show recipes.</noscript>
+  </main>
+</body>
+</html>

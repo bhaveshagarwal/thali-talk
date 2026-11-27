@@ -1,0 +1,192 @@
+1
+00:00:00,134 --> 00:00:04,625
+It’s seven in the evening. Dadi wants
+something different, there’s paneer
+
+2
+00:00:04,625 --> 00:00:08,747
+and palak in the fridge, and nobody’s
+decided what to cook. In many
+
+3
+00:00:08,747 --> 00:00:13,299
+families, that conversation already
+happens on WhatsApp. What if the voice
+
+4
+00:00:13,299 --> 00:00:16,806
+note you were going to send could actually
+settle dinner?
+
+5
+00:00:17,235 --> 00:00:21,591
+That’s Thali Talk. A WhatsApp-first idea
+for Indian households. We’re
+
+6
+00:00:21,591 --> 00:00:26,325
+starting with one thing: turn what you say
+into a dinner you can cook. I’ll
+
+7
+00:00:26,325 --> 00:00:31,060
+show you that flow in our working browser
+app, then walk through what comes
+
+8
+00:00:31,060 --> 00:00:32,322
+next for the family.
+
+9
+00:00:32,751 --> 00:00:37,530
+It starts with one Docker Compose command.
+Both speech models run on the
+
+10
+00:00:37,530 --> 00:00:42,044
+app’s CPU. You can try it without signing
+in or entering a key. This
+
+11
+00:00:42,044 --> 00:00:46,691
+recording uses prerecorded speech through
+the browser microphone path.
+
+12
+00:00:47,119 --> 00:00:52,017
+Dinner for two. We have paneer and palak.
+No onion or garlic.
+
+13
+00:00:52,445 --> 00:00:57,199
+There are three suggestions. I can see it
+heard paneer and palak, and that
+
+14
+00:00:57,199 --> 00:01:01,888
+onion and garlic were excluded. Each card
+shows cooking time, what else I
+
+15
+00:01:01,888 --> 00:01:04,586
+need, and estimated nutrition per serving.
+
+16
+00:01:05,015 --> 00:01:06,935
+Let’s go with the second one.
+
+17
+00:01:07,364 --> 00:01:08,349
+Option two.
+
+18
+00:01:08,778 --> 00:01:15,280
+Palak and Paneer Chilla. About 22 minutes
+and 453 calories per serving.
+
+19
+00:01:15,708 --> 00:01:20,428
+Palak and Paneer Chilla, for two. The
+short reply gives me the time and
+
+20
+00:01:20,428 --> 00:01:25,347
+calories. If my hands are busy, I can ask
+it to read all the steps. And if
+
+21
+00:01:25,347 --> 00:01:28,338
+I’ve heard enough, I can stop it right
+there.
+
+22
+00:01:28,766 --> 00:01:33,283
+Ask about calories and it still knows
+which dish I picked. The reply tells
+
+23
+00:01:33,283 --> 00:01:36,640
+me the estimate for the whole dish and for
+one serving.
+
+24
+00:01:37,068 --> 00:01:41,957
+And when I try something outside the small
+pantry list, like cornflakes, the
+
+25
+00:01:41,957 --> 00:01:46,781
+app says so in the chat. If it mishears
+me, I can edit what it heard or say
+
+26
+00:01:46,781 --> 00:01:47,360
+it again.
+
+27
+00:01:47,788 --> 00:01:52,310
+Now picture this as a conversation on
+WhatsApp. The family shares its
+
+28
+00:01:52,310 --> 00:01:57,291
+preferences in a voice note once. The next
+evening, someone can say: Dadi is
+
+29
+00:01:57,291 --> 00:02:02,009
+fasting, someone wants more protein, and
+paneer and palak are already at
+
+30
+00:02:02,009 --> 00:02:02,337
+home.
+
+31
+00:02:02,766 --> 00:02:07,135
+Thali Talk would check what applies to
+each person, ask if a restriction is
+
+32
+00:02:07,135 --> 00:02:11,446
+unclear, and suggest meals the family can
+choose from by voice. They could
+
+33
+00:02:11,446 --> 00:02:15,698
+forward the measured ingredients and
+cooking steps to whoever is cooking.
+
+34
+00:02:16,127 --> 00:02:20,727
+After dinner, say, I ate two rotis and a
+bowl of dal. The assistant would
+
+35
+00:02:20,727 --> 00:02:25,454
+confirm unclear portions, then keep a
+simple record. As families come back,
+
+36
+00:02:25,454 --> 00:02:28,857
+that same chat could help them plan the
+week together.
+
+37
+00:02:29,286 --> 00:02:33,837
+We’ll start with real households and see
+how often they make a plan without
+
+38
+00:02:33,837 --> 00:02:38,266
+typing, correct a transcript, and come
+back. One note to decide dinner, a
+
+39
+00:02:38,266 --> 00:02:42,757
+message to share it, and a voice note to
+remember what you ate. That’s the
+
+40
+00:02:42,757 --> 00:02:44,820
+Thali Talk we’re building towards.

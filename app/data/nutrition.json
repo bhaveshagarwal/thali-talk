@@ -1,0 +1,22 @@
+{
+  "paneer": [234, 12],
+  "spinach": [23, 2.86],
+  "potato": [77, 2.05],
+  "chickpeas": [164, 8.86],
+  "red lentils": [352, 24.63],
+  "rice": [365, 7.13],
+  "tomato": [18, 0.88],
+  "green peas": [81, 5.42],
+  "cauliflower": [25, 1.92],
+  "yogurt": [61, 3.47],
+  "gram flour": [387, 22.39],
+  "lemon": [29, 1.10],
+  "onion": [40, 1.10],
+  "garlic": [149, 6.36],
+  "ginger": [80, 1.82],
+  "cumin": [375, 17.81],
+  "turmeric": [312, 9.68],
+  "oil": [884, 0],
+  "salt": [0, 0],
+  "water": [0, 0]
+}

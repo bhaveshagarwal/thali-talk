@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+/output/*
+!/output/pdf/
+!/output/video/
+/output/pdf/*
+/output/video/*
+!/output/pdf/thali-talk-pitch.pdf
+!/output/video/thali-talk-demo.mp4
+!/output/video/thali-talk-captions.srt
+/.idea/

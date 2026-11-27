@@ -1,0 +1,22 @@
+{
+  "paneer": ["paneer", "panir", "panneer", "पनीर"],
+  "spinach": ["spinach", "palak", "paalak", "पालक"],
+  "potato": ["potato", "potatoes", "aloo", "alu", "आलू"],
+  "chickpeas": ["chickpeas", "chickpea", "chana", "channa", "chole", "चना", "छोले"],
+  "red lentils": ["red lentils", "lentils", "masoor dal", "masoor", "dal", "dhal", "दाल", "मसूर"],
+  "rice": ["rice", "chawal", "chaawal", "चावल"],
+  "tomato": ["tomato", "tomatoes", "tamatar", "टमाटर"],
+  "green peas": ["green peas", "peas", "matar", "mutter", "मटर"],
+  "cauliflower": ["cauliflower", "gobi", "gobhi", "गोभी"],
+  "yogurt": ["plain yogurt", "yoghurt", "yogurt", "curd", "dahi", "दही"],
+  "gram flour": ["gram flour", "chickpea flour", "besan", "बेसन"],
+  "lemon": ["lemon", "nimbu", "नींबू"],
+  "onion": ["onions", "onion", "pyaaz", "pyaz", "piyaz", "प्याज़", "प्याज"],
+  "garlic": ["garlic", "lahsun", "lehsun", "lasun", "लहसुन"],
+  "ginger": ["ginger", "adrak", "अदरक"],
+  "cumin": ["cumin seeds", "cumin", "jeera", "जीरा"],
+  "turmeric": ["turmeric", "haldi", "हल्दी"],
+  "oil": ["cooking oil", "oil", "tel", "तेल"],
+  "salt": ["salt", "namak", "नमक"],
+  "water": ["water", "pani", "पानी"]
+}

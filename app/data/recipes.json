@@ -1,0 +1,57 @@
+[
+  {
+    "id":"palak-paneer","name":"Palak Paneer","minutes":25,
+    "ingredients":{"paneer":200,"spinach":250,"tomato":100,"ginger":8,"cumin":2,"oil":12,"salt":3,"water":80},
+    "steps":["Cook the spinach in a splash of the measured water until wilted. Let it cool slightly and blend it.","Heat the oil and cumin. Add grated ginger and chopped tomato and cook until the tomato softens.","Add the spinach, remaining water and salt. Simmer for 4 minutes, then add cubed paneer and warm through."]
+  },
+  {
+    "id":"palak-bhurji","name":"Palak Paneer Bhurji","minutes":18,
+    "ingredients":{"paneer":200,"spinach":180,"tomato":100,"turmeric":1,"oil":12,"salt":3},
+    "steps":["Heat the oil and cook the chopped tomato and turmeric until soft.","Stir in chopped spinach and cook until wilted and almost dry.","Crumble in the paneer, add salt and cook for 3 more minutes."]
+  },
+  {
+    "id":"palak-paneer-besan","name":"Palak and Paneer Chilla","minutes":22,
+    "ingredients":{"paneer":130,"spinach":100,"gram flour":120,"water":180,"cumin":2,"oil":12,"salt":3},
+    "steps":["Whisk the gram flour, water, cumin and salt into a smooth batter. Fold in finely chopped spinach.","Spread a thin ladle of batter on a hot oiled pan. Cook both sides until set and golden.","Add crumbled paneer, fold the chilla and repeat with the remaining batter."]
+  },
+  {
+    "id":"aloo-jeera","name":"Jeera Aloo","minutes":21,
+    "ingredients":{"potato":380,"cumin":4,"turmeric":1,"lemon":20,"oil":12,"salt":3,"water":500},
+    "steps":["Boil the potatoes in the water until tender. Drain and cut into chunks.","Warm the oil and toast the cumin, then add the turmeric and potatoes.","Toss with salt, cook until the edges turn golden and finish with a squeeze of lemon."]
+  },
+  {
+    "id":"chana-pulao","name":"Chana Pulao","minutes":28,
+    "ingredients":{"chickpeas":180,"rice":150,"green peas":80,"cumin":3,"ginger":8,"oil":10,"salt":3,"water":310},
+    "steps":["Rinse the rice. Drain chickpeas that have already been cooked or canned.","Heat oil with cumin and ginger. Stir in the peas, chickpeas and rice.","Add water and salt, cover and simmer until the rice is tender. Rest covered for 5 minutes."]
+  },
+  {
+    "id":"chana-aloo","name":"Aloo Chana Chaat","minutes":18,
+    "ingredients":{"chickpeas":220,"potato":220,"tomato":100,"lemon":25,"cumin":2,"salt":3,"water":400},
+    "steps":["Boil the diced potato until tender, then drain. Drain the cooked or canned chickpeas.","Mix the warm potato and chickpeas with chopped tomato, toasted cumin and salt.","Squeeze lemon over the bowl and toss before serving."]
+  },
+  {
+    "id":"masoor-khichdi","name":"Masoor Dal Khichdi","minutes":32,
+    "ingredients":{"red lentils":100,"rice":110,"tomato":100,"cumin":2,"turmeric":1,"oil":10,"salt":3,"water":620},
+    "steps":["Rinse the rice and red lentils together until the water runs nearly clear.","Toast cumin in oil. Add chopped tomato and turmeric and cook for 3 minutes.","Add the rice, lentils, salt and water. Cover and simmer until everything is soft, stirring near the end."]
+  },
+  {
+    "id":"palak-dal","name":"Palak Masoor Dal","minutes":28,
+    "ingredients":{"spinach":160,"red lentils":140,"tomato":100,"garlic":8,"cumin":3,"oil":10,"salt":3,"water":480},
+    "steps":["Rinse and simmer the lentils with water and chopped tomato until soft.","Stir in chopped spinach and simmer for 3 minutes.","Toast sliced garlic and cumin in oil, pour over the dal and season with salt."]
+  },
+  {
+    "id":"gobi-matar","name":"Gobi Matar","minutes":24,
+    "ingredients":{"cauliflower":330,"green peas":110,"tomato":120,"ginger":8,"turmeric":1,"oil":12,"salt":3,"water":70},
+    "steps":["Heat oil, then cook the grated ginger, tomato and turmeric until soft.","Add cauliflower florets, peas, salt and water.","Cover and cook until the florets are tender. Uncover briefly to reduce the sauce."]
+  },
+  {
+    "id":"dahi-rice","name":"Dahi Chawal","minutes":26,
+    "ingredients":{"rice":140,"yogurt":220,"ginger":5,"cumin":2,"oil":8,"salt":3,"water":320},
+    "steps":["Cook the rinsed rice in the measured water until soft. Let it cool until just warm.","Stir in whisked plain yogurt and salt.","Warm oil with cumin and grated ginger and spoon it over the rice."]
+  },
+  {
+    "id":"matar-paneer","name":"Matar Paneer","minutes":27,
+    "ingredients":{"green peas":130,"paneer":200,"tomato":160,"onion":100,"ginger":8,"oil":12,"cumin":2,"salt":3,"water":100},
+    "steps":["Heat oil with cumin and cook finely chopped onion until golden.","Add grated ginger and crushed tomato. Cook until the mixture thickens.","Add peas, salt and water. Simmer until the peas are tender, then add paneer and warm through."]
+  }
+]
