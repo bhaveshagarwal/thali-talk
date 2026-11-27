@@ -11,4 +11,6 @@ COPY app/ app/
 RUN useradd --system --no-create-home thali
 USER thali
 EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/health', timeout=3).close()"]
 CMD ["uvicorn", "app.server:app", "--host", "0.0.0.0", "--port", "3000"]

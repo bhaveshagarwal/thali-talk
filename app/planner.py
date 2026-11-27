@@ -45,7 +45,7 @@ EXCLUSION_SUFFIX = re.compile(
                          "mat daal", "nahi chahiye", "नहीं चाहिए", "मत डालना", "मत डालो", "नहीं"]))
 )
 EXCLUSION_FILLER = re.compile(
-    "|".join(map(phrase, ["and", "or", "any", "please", "in it", "at all", "aur",
+    "|".join(map(phrase, ["and", "also", "or", "any", "please", "in it", "at all", "aur",
                          "ya", "bilkul", "और", "या", "बिल्कुल", "and please", "तथा", "के", "ke"]))
 )
 EXC_END = re.compile(
@@ -67,10 +67,15 @@ NUMBERS = {
     "ten": 10, "das": 10, "दस": 10
 }
 NUMBER = r"(?:\d+|" + "|".join(map(re.escape, NUMBERS)) + ")"
+QUANTITY = rf"(?:\d+[.,]\d+|{NUMBER})"
 SERVINGS = re.compile(
-    rf"(?:\bfor\s+({NUMBER})(?!\w)|(?<!\w)({NUMBER})\s+"
+    rf"(?:\bfor\s+({QUANTITY})(?!\w|[.,]\d)|(?<!\w)(?<!\d[.,])({QUANTITY})\s+"
     r"(?:people|persons?|servings?|logon|log|लोगों|लोग|के लिए)(?!\w))"
 )
+RECIPE_NAMES = {
+    normalize(recipe["name"]): recipe["id"] for recipe in RECIPES
+}
+RECIPE_NAME = re.compile("|".join(map(phrase, sorted(RECIPE_NAMES, key=len, reverse=True))))
 OPTION = re.compile(
     rf"(?:option(?:\s+number)?\s+({NUMBER})|({NUMBER})\s+(?:option|विकल्प|ऑप्शन)|"
     rf"(?:विकल्प|ऑप्शन)\s+({NUMBER})|({NUMBER}))"
@@ -106,7 +111,10 @@ def request_from(text):
     if SPECIAL_RESTRICTION.search(text):
         return request, "Thali Talk handles ordinary ingredient preferences. This request needs checks outside the dinner demo."
 
-    quantities = {number_value(m[1] or m[2]) for m in SERVINGS.finditer(text)}
+    counts = [m[1] or m[2] for m in SERVINGS.finditer(text)]
+    if any("." in count or "," in count for count in counts):
+        return request, "Say a whole serving count from 1 to 8."
+    quantities = {number_value(count) for count in counts}
     if len(quantities) > 1 or any(not 1 <= size <= MAX_SERVINGS for size in quantities):
         return request, "Say one serving count from 1 to 8."
     if quantities:
@@ -203,13 +211,18 @@ def recipe_card(recipe_id, servings):
                 "servings": servings,
                 "nutrition": nutrition_for(recipe, servings),
                 "ingredients": [
-                    {"name": name, "grams": grams * servings / DEFAULT_SERVINGS,
+                    {"name": name, "grams": scaled_grams(grams, servings),
                      "prep": "cooked or canned, drained" if name == "chickpeas" else ""}
                     for name, grams in recipe["ingredients"].items()
                 ],
                 "steps": recipe["steps"],
             }
     return None
+
+
+def scaled_grams(grams, servings):
+    amount = grams * servings / DEFAULT_SERVINGS
+    return int(amount) if amount.is_integer() else amount
 
 
 def interpret(transcript):
@@ -225,8 +238,15 @@ def interpret(transcript):
         return {"kind": "choice", "number": number_value(value)}
 
     nutrition_terms = re.search(r"\b(?:calories?|kcal|protein|nutrition)\b|कैलोरी|प्रोटीन", text)
-    if nutrition_terms and (not ingredients_in(text) or re.search(r"\b(?:this dish|this recipe|per serving)\b", text)):
-        return {"kind": "nutrition"}
+    if nutrition_terms:
+        named_recipe = RECIPE_NAME.search(text)
+        nutrition_question = re.match(
+            r"(?:how (?:many|much)\b|what(?: is\b| are\b|['’]s\b)|calories?\b|protein\b|nutrition\b)", text
+        )
+        if named_recipe and (nutrition_question or named_recipe.start() == 0):
+            return {"kind": "nutrition", "recipe_id": RECIPE_NAMES[named_recipe[0]]}
+        if not ingredients_in(text) or re.search(r"\b(?:this dish|this recipe|per serving)\b", text):
+            return {"kind": "nutrition"}
 
     request, error = request_from(text)
     if error:

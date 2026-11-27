@@ -31,6 +31,7 @@ If you’ve allowed the microphone on the site but the browser still can’t fin
 - Short English requests with Indian food names. Choose **Hindi / Hinglish** under **Speech** for phrases such as “Aaj dinner ke liye paneer aur palak hai” or “Doosra option.” This mode uses Whisper’s Hindi decoding, which may render mixed speech in Hindi script, Roman script, or English. The recipe catalog and read-aloud replies are in English.
 - Editable transcripts. Select **Edit transcript**, fix the wording, and send it again. You can also rerecord. When a request is unclear or outside the catalog, the assistant replies in the chat with an example to try.
 - Approximate calories and protein per serving. After choosing a recipe, ask “What will be the total calorie count of this dish?” for both the full recipe and the per-serving estimate.
+- Recipe sharing. Select **Copy recipe** to get the cooking time, servings, measured ingredients, and numbered steps in a format you can paste into WhatsApp.
 - Explicit ingredient preferences, such as no onion or garlic. An unknown exclusion or request involving an allergy or fast prompts clarification. The demo is for ordinary preferences.
 - Audio recognition with [Faster Whisper](https://github.com/SYSTRAN/faster-whisper) and the [multilingual Whisper base model](https://huggingface.co/Systran/faster-whisper-base/tree/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66), using CPU integer inference. The recipe catalog and rules live in the repo. The app keeps only the current dinner in the browser tab.
 

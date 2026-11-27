@@ -59,6 +59,33 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(turn["kind"], "options")
         self.assertEqual(turn["excluded"], ["garlic", "onion"])
 
+    def test_chained_exclusions(self):
+        turn = interpret("I have paneer and palak, skip onion and garlic, and also no tomato")
+        self.assertEqual(turn["kind"], "options")
+        self.assertEqual(turn["excluded"], ["garlic", "onion", "tomato"])
+        self.assertEqual(interpret("Paneer, skip peanuts and also no tomato")["kind"], "clarify")
+
+    def test_fractional_servings_need_clarification(self):
+        for text in ("1.5 servings paneer", "Dinner for 1.5 with paneer", "पनीर १.५ लोगों के लिए"):
+            with self.subTest(text=text):
+                self.assertIn("whole serving count", interpret(text)["message"])
+
+    def test_named_recipe_nutrition(self):
+        self.assertEqual(interpret("How many calories in Palak Paneer?"),
+                         {"kind": "nutrition", "recipe_id": "palak-paneer"})
+        self.assertEqual(interpret("What is the protein in Palak Paneer Bhurji?"),
+                         {"kind": "nutrition", "recipe_id": "palak-bhurji"})
+        self.assertEqual(interpret("Palak Paneer calories"),
+                         {"kind": "nutrition", "recipe_id": "palak-paneer"})
+        self.assertEqual(interpret("What can I cook with palak paneer ingredients and more protein?")["kind"], "options")
+        self.assertEqual(interpret("I have paneer and palak and want more protein")["kind"], "options")
+
+    def test_ingredient_grams_preserve_fractional_amounts(self):
+        two = recipe_card("palak-paneer-besan", 2)
+        self.assertIsInstance(two["ingredients"][0]["grams"], int)
+        one = recipe_card("palak-paneer-besan", 1)
+        self.assertTrue(any(i["grams"] % 1 for i in one["ingredients"]))
+
     def test_nutrition_totals_scale_and_match_suggestions(self):
         turn = interpret("Dinner for four. We have paneer and palak. No onion or garlic.")
         item = turn["options"][1]

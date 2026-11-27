@@ -24,7 +24,10 @@ MODEL_DIR = "/opt/whisper"
 MAX_AUDIO_BYTES = 1_000_000
 MAX_SECONDS = 18
 MAX_SAMPLES = 16_000 * MAX_SECONDS
-DINNER_WORDS = "paneer, palak, aloo, chana, masoor dal, pyaaz, lehsun"
+DINNER_WORDS = (
+    "paneer, palak, aloo, chana, masoor dal, pyaaz, lehsun, "
+    "gobhi, matar, besan, dahi, tamatar, jeera, chawal"
+)
 ALLOWED_AUDIO = {"audio/webm", "audio/ogg", "audio/mp4", "audio/wav", "audio/x-wav"}
 LOG = logging.getLogger(__name__)
 
@@ -70,6 +73,11 @@ class TextTurn(BaseModel):
 @app.get("/")
 def home():
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
 
 
 @app.get("/health")

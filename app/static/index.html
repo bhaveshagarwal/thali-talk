@@ -26,32 +26,33 @@
           <h2>What’s for dinner?</h2>
           <p>Say what you have and what to skip. I’ll suggest Indian vegetarian dishes you can cook tonight.</p>
         </div>
-        <div id="history"></div>
-        <div id="transcript" class="bubble outgoing" hidden>
-          <span id="transcript-label">What I heard</span>
-          <p id="transcript-text"></p>
-          <button id="edit-transcript" type="button" class="plain" hidden>Edit transcript</button>
-        </div>
-        <section id="results" class="bubble assistant results" aria-labelledby="results-title" hidden>
-          <h2 id="results-title">Dinner options</h2>
-          <p id="constraints" class="constraints"></p>
-          <ol id="options" class="options"></ol>
-        </section>
-        <article id="recipe" class="bubble assistant recipe" aria-labelledby="recipe-title" hidden>
-          <div class="recipe-header">
-            <div><h2 id="recipe-title" tabindex="-1"></h2><p id="recipe-meta"></p><p id="recipe-nutrition"></p></div>
-            <div class="recipe-actions">
-              <button id="read-recipe" type="button" class="secondary">Read recipe aloud</button>
-              <button id="stop-reading" type="button" class="secondary stop-reading" hidden>Stop reading</button>
-              <button id="copy" type="button" class="secondary">Copy recipe</button>
+        <div id="history">
+          <div id="transcript" class="bubble outgoing" hidden>
+            <span id="transcript-label">What I heard</span>
+            <p id="transcript-text"></p>
+            <button id="edit-transcript" type="button" class="plain" hidden>Edit transcript</button>
+          </div>
+          <section id="results" class="bubble assistant results" aria-labelledby="results-title" hidden>
+            <h2 id="results-title">Dinner options</h2>
+            <p id="constraints" class="constraints"></p>
+            <ol id="options" class="options"></ol>
+          </section>
+          <article id="recipe" class="bubble assistant recipe" aria-labelledby="recipe-title" hidden>
+            <div class="recipe-header">
+              <div><h2 id="recipe-title" tabindex="-1"></h2><p id="recipe-meta"></p><p id="recipe-nutrition"></p></div>
+              <div class="recipe-actions">
+                <button id="read-recipe" type="button" class="secondary">Read recipe aloud</button>
+                <button id="stop-reading" type="button" class="secondary stop-reading" hidden>Stop reading</button>
+                <button id="copy" type="button" class="secondary">Copy recipe</button>
+              </div>
             </div>
-          </div>
-          <div class="recipe-body">
-            <section><h3>Ingredients</h3><ul id="ingredients"></ul></section>
-            <section><h3>Method</h3><ol id="steps"></ol></section>
-          </div>
-        </article>
-        <div id="reply" class="bubble assistant" role="status" hidden></div>
+            <div class="recipe-body">
+              <section><h3>Ingredients</h3><ul id="ingredients"></ul></section>
+              <section><h3>Method</h3><ol id="steps"></ol></section>
+            </div>
+          </article>
+          <div id="reply" class="bubble assistant" role="status" hidden></div>
+        </div>
       </div>
     </section>
     <section class="composer" aria-label="Send a dinner request">

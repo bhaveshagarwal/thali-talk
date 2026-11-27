@@ -28,7 +28,6 @@ const state = {
   card: null,
   controller: null,
   sampleOptions: false,
-  lastReply: "",
 };
 
 function report(message, error = false) {
@@ -164,8 +163,7 @@ function reset() {
   leaveRecording();
   cancelSpeech();
   clearResults();
-  state.lastReply = "";
-  ui.history.replaceChildren();
+  ui.history.querySelectorAll(".archived").forEach((message) => message.remove());
   ui["chat-log"].scrollTop = 0;
   ui.transcript.hidden = true;
   ui.reply.hidden = true;
@@ -215,33 +213,45 @@ async function runTurn(action) {
   }
 }
 
-function revealMessage(element) {
+function revealMessage(element, previous) {
   const log = ui["chat-log"];
   const message = element.getBoundingClientRect();
   const frame = log.getBoundingClientRect();
-  if (message.bottom > frame.bottom || message.top < frame.top) {
-    log.scrollTop += message.top - frame.top - 14;
+  const pairTop = previous?.getBoundingClientRect().top ?? message.top;
+  const fitsTogether = message.bottom - pairTop <= log.clientHeight - 24;
+  const top = fitsTogether ? pairTop : message.top;
+  if (message.bottom > frame.bottom - 12 || top < frame.top + 12) {
+    log.scrollTop += top - frame.top - 12;
   }
 }
 
-function archiveTurn() {
+function archiveAssistant(element, text) {
+  if (element.hidden) return;
+  const bubble = makeElement("div", "", "bubble assistant archived");
+  bubble.append(makeElement("p", text));
+  element.before(bubble);
+  element.hidden = true;
+}
+
+function archiveOptions() {
+  archiveAssistant(ui.results, `Dinner options · ${state.options.map((item) => item.name).join(", ")}.`);
+}
+
+function archiveRecipe() {
+  if (!state.card) return;
+  archiveAssistant(ui.recipe, `${state.card.name} · ${ui["recipe-meta"].textContent}.`);
+}
+
+function showTranscript(text, source) {
   if (!ui.transcript.hidden) {
     const previous = makeElement("div", "", "bubble outgoing archived");
     previous.append(makeElement("span", ui["transcript-label"].textContent));
     previous.append(makeElement("p", ui["transcript-text"].textContent));
-    ui.history.append(previous);
+    ui.transcript.before(previous);
   }
-  if (state.lastReply) {
-    const reply = makeElement("div", "", "bubble assistant archived");
-    reply.append(makeElement("p", state.lastReply));
-    ui.history.append(reply);
-  }
-  state.lastReply = "";
-}
-
-function showTranscript(text, source) {
-  archiveTurn();
-  ui.reply.hidden = true;
+  const replyText = ui.reply.firstChild?.textContent ?? "";
+  archiveAssistant(ui.reply, replyText);
+  ui.history.append(ui.transcript, ui.reply);
   ui["edit-transcript"].hidden = source !== "voice" && source !== "sample";
   ui["transcript-label"].textContent = {
     sample: "Sample recording transcript",
@@ -255,10 +265,10 @@ function showTranscript(text, source) {
 }
 
 function showReply(message) {
-  state.lastReply = message;
   ui.reply.textContent = message;
   ui.reply.hidden = false;
-  revealMessage(ui.reply);
+  const previous = ui.reply.previousElementSibling;
+  revealMessage(ui.reply, previous === ui.transcript && !previous.hidden ? previous : undefined);
 }
 
 function nutritionText(nutrition) {
@@ -280,7 +290,6 @@ function makeElement(tag, text, className = "") {
 }
 
 function showOptions(turn, source) {
-  clearResults();
   state.options = turn.options;
   state.servings = turn.servings;
   state.sampleOptions = source === "sample";
@@ -304,8 +313,8 @@ function showOptions(turn, source) {
     ui.options.append(li);
   });
   ui.results.hidden = false;
-  state.lastReply = `Dinner options · ${state.options.map((item) => item.name).join(", ")}.`;
-  revealMessage(ui.results);
+  ui.reply.before(ui.results);
+  revealMessage(ui.results, ui.transcript);
   describePrompt();
   report("Say an option number or choose a dish below.");
   say(state.options.map((item, i) => `Option ${i + 1}, ${item.name}, about ${item.minutes} minutes.`).join(" ") +
@@ -317,6 +326,8 @@ function ingredientText(item) {
 }
 
 function showRecipe(card, choice) {
+  archiveOptions();
+  archiveRecipe();
   state.card = card;
   ui["recipe-title"].textContent = card.name;
   ui["recipe-meta"].textContent = `${card.minutes} min · ${card.servings} ${card.servings === 1 ? "serving" : "servings"}`;
@@ -326,9 +337,8 @@ function showRecipe(card, choice) {
   ui.options.querySelectorAll("button").forEach((button, index) => {
     button.setAttribute("aria-pressed", String(index + 1 === choice));
   });
-  ui.results.hidden = true;
   ui.recipe.hidden = false;
-  state.lastReply = `${card.name} · ${card.servings} ${card.servings === 1 ? "serving" : "servings"}.`;
+  ui.reply.before(ui.recipe);
   ui["recipe-title"].focus({ preventScroll: true });
   revealMessage(ui.recipe);
   describePrompt();
@@ -342,7 +352,6 @@ async function selectOption(choice, signal, version) {
     const message = state.options.length
       ? `Choose an option from 1 to ${state.options.length}.`
       : "Speak a dinner request first.";
-    state.lastReply = message;
     report(message, true);
     say(message);
     return;
@@ -353,8 +362,13 @@ async function selectOption(choice, signal, version) {
 
 async function applyTurn(result, source, signal, version) {
   if (version !== state.version) return;
-  showTranscript(result.text, source);
   const turn = result.turn;
+  if (["options", "clarify", "no_matches"].includes(turn.kind)) {
+    archiveOptions();
+    archiveRecipe();
+    clearResults();
+  }
+  showTranscript(result.text, source);
   if (turn.kind === "reset") {
     reset();
     say("What would you like for dinner?");
@@ -364,7 +378,11 @@ async function applyTurn(result, source, signal, version) {
     showOptions(turn, source);
   } else if (turn.kind === "nutrition") {
     ui.status.textContent = "";
-    const card = state.card;
+    const selected = state.card;
+    const card = turn.recipe_id && turn.recipe_id !== selected?.id
+      ? await request(`/api/recipes/${encodeURIComponent(turn.recipe_id)}`, {}, signal)
+      : selected;
+    if (version !== state.version) return;
     const message = card
       ? `${card.name} has about ${card.nutrition.kcal_total} calories and ${card.nutrition.protein_g_total} grams of protein in the full recipe for ${card.servings}. Per serving, that’s about ${card.nutrition.kcal_per_serving} calories and ${card.nutrition.protein_g_per_serving} grams of protein.`
       : "Choose a recipe first and I can tell you its estimated calories and protein.";
@@ -377,7 +395,6 @@ async function applyTurn(result, source, signal, version) {
       .map((ingredient) => ingredient === "spinach" ? "palak" : ingredient);
     const hint = alternatives?.length ? ` Try adding ${alternatives.slice(0, 3).join(", ")}.` : "";
     const message = turn.message || `My recipe list has no match for those ingredients and exclusions.${hint}`;
-    state.lastReply = message;
     report(message, true);
     say(message);
   }
@@ -601,15 +618,18 @@ ui.copy.addEventListener("click", async () => {
   const card = state.card;
   if (!card) return;
   const text = [
-    `${card.name} for ${card.servings}`,
+    `*${card.name}* (${ui["recipe-meta"].textContent})`,
     nutritionText(card.nutrition),
-    ...card.ingredients.map(ingredientText),
     "",
+    "*Ingredients*",
+    ...card.ingredients.map((item) => `- ${ingredientText(item)}`),
+    "",
+    "*Method*",
     ...card.steps.map((step, i) => `${i + 1}. ${step}`),
   ].join("\n");
   try {
     await navigator.clipboard.writeText(text);
-    report("Recipe copied.");
+    report("Recipe copied. Paste it into WhatsApp or notes.");
   } catch {
     report("Clipboard access was unavailable. You can select and copy the recipe on screen.", true);
   }
