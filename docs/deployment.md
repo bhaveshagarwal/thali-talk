@@ -2,7 +2,7 @@
 
 ## Run from a clone
 
-Install Docker Desktop or Docker Engine with the Compose plugin. Run `docker compose up` from the repository root, then open http://localhost:3000 after Uvicorn reports it is running. Python, Node.js, a GPU, accounts, tokens and a local environment file are unnecessary on the host. On the first build, Docker needs access to public ECR, Debian, PyPI and Hugging Face. This is a single container with architecture-specific dependencies selected by Docker. Prefer native arm64 on Apple Silicon and native x86-64 on Intel or AMD machines. No application architecture override is needed.
+Install Docker Desktop or Docker Engine with the Compose plugin. Run `docker compose up` from the repository root, then open http://localhost:3000 when Thali Talk prints the link. Python, Node.js, a GPU, accounts, tokens and a local environment file are unnecessary on the host. On the first build, Docker needs access to public ECR, Debian, PyPI and Hugging Face. This is a single container with architecture-specific dependencies selected by Docker. Prefer native arm64 on Apple Silicon and native x86-64 on Intel or AMD machines. No application architecture override is needed.
 
 | Risk | What to check |
 | --- | --- |

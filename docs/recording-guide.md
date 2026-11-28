@@ -4,7 +4,7 @@ The local MP4 under `output/video/` shows the working browser application, the C
 
 ## Record a live version
 
-- Open `docker-compose.yml` in IntelliJ IDEA and keep the project terminal ready. Run `docker compose up`, then open `http://localhost:3000` once Uvicorn reports that it is running.
+- Open `docker-compose.yml` in IntelliJ IDEA and keep the project terminal ready. Run `docker compose up`, then open `http://localhost:3000` when Thali Talk prints the link.
 - Record the project and browser windows at 1080p. Hide personal tabs and notifications. Capture the microphone and system audio where supported. The transcript and chat replies should remain readable even with audio muted.
 - To show your own dictation workflow, trigger Wispr Flow in a scratch editor or the app's **Type instead** field and keep its real on-screen indicator visible. Use Thali Talk’s own mic to show its end-to-end voice flow.
 - If the mic cannot record, use the built-in sample buttons and label the audio as prerecorded.

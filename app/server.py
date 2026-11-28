@@ -57,9 +57,7 @@ async def lifespan(app):
     except (ImportError, OSError, RuntimeError, ValueError):
         LOG.exception("The speech model could not load")
     try:
-        logging.getLogger("uvicorn.error").info(
-            "Open Thali Talk at http://localhost:3000 for microphone recording (default Compose port)."
-        )
+        print("Open Thali Talk at http://localhost:3000 for microphone recording (default Compose port).", flush=True)
         yield
     finally:
         executor.shutdown(wait=True, cancel_futures=True)
@@ -77,7 +75,7 @@ class TextTurn(BaseModel):
 def home(request: Request):
     host, _, port = request.headers.get("host", "").partition(":")
     if request.url.scheme == "http" and host == "0.0.0.0" and (not port or port.isascii() and port.isdecimal()):
-        # The bind address shown by Uvicorn is not a trustworthy browser origin.
+        # Keep older bookmarks to the bind address working in browsers.
         localhost = f"localhost:{port}" if port else "localhost"
         return RedirectResponse(request.url.replace(netloc=localhost), status_code=302)
     return FileResponse(STATIC / "index.html")
