@@ -10,7 +10,9 @@ With Docker and the Docker Compose plugin running, use this from the repository 
 docker compose up
 ```
 
-Open [http://localhost:3000](http://localhost:3000) once the terminal shows Uvicorn is running. The first build needs internet access to fetch Python dependencies and the bundled speech recognition and read-aloud models. Build time depends on your connection. After the image is built, the app transcribes on the container’s CPU without a cloud inference call. The default startup uses no API keys, accounts, app environment variables, or `.env` file. On Apple Silicon, use a native ARM Docker profile. Running an emulated x86 Docker VM can make transcription slow enough to time out.
+Open [http://localhost:3000](http://localhost:3000) on the computer running Docker. If you click Uvicorn’s `0.0.0.0` address and it opens in your browser, Thali Talk sends you to localhost so the microphone can work.
+
+The first build needs internet access to fetch Python dependencies and the bundled speech recognition and read-aloud models. Build time depends on your connection. After the image is built, the app transcribes on the container’s CPU without a cloud inference call. The default startup uses no API keys, accounts, app environment variables, or `.env` file. On Apple Silicon, use a native ARM Docker profile. Running an emulated x86 Docker VM can make transcription slow enough to time out.
 
 ## Try dinner by voice
 

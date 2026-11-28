@@ -3,8 +3,10 @@
 import json
 import sys
 import time
+from http.client import HTTPConnection
 from pathlib import Path
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
@@ -38,6 +40,17 @@ def expect_error(status, path, body, content_type):
 
 
 assert b"What" in get("/")
+origin = urlsplit(BASE)
+if origin.scheme == "http" and origin.hostname in {"localhost", "127.0.0.1"}:
+    conn = HTTPConnection(origin.hostname, origin.port, timeout=5)
+    try:
+        port = f":{origin.port}" if origin.port else ""
+        conn.request("GET", "/?demo=1", headers={"Host": f"0.0.0.0{port}"})
+        response = conn.getresponse()
+        assert response.status == 302
+        assert response.getheader("Location") == f"http://localhost{port}/?demo=1"
+    finally:
+        conn.close()
 assert json_call("/health") == {"status": "ready"}
 meal = recording("dinner")
 assert meal["kind"] == "options" and len(meal["options"]) == 3, meal

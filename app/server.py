@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from starlette.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -57,6 +57,9 @@ async def lifespan(app):
     except (ImportError, OSError, RuntimeError, ValueError):
         LOG.exception("The speech model could not load")
     try:
+        logging.getLogger("uvicorn.error").info(
+            "Open Thali Talk at http://localhost:3000 for microphone recording (default Compose port)."
+        )
         yield
     finally:
         executor.shutdown(wait=True, cancel_futures=True)
@@ -71,7 +74,12 @@ class TextTurn(BaseModel):
 
 
 @app.get("/")
-def home():
+def home(request: Request):
+    host, _, port = request.headers.get("host", "").partition(":")
+    if request.url.scheme == "http" and host == "0.0.0.0" and (not port or port.isascii() and port.isdecimal()):
+        # The bind address shown by Uvicorn is not a trustworthy browser origin.
+        localhost = f"localhost:{port}" if port else "localhost"
+        return RedirectResponse(request.url.replace(netloc=localhost), status_code=302)
     return FileResponse(STATIC / "index.html")
 
 

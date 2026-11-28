@@ -492,8 +492,12 @@ async function toggleMic() {
     return;
   }
   if (state.phase !== "ready") return;
+  if (!window.isSecureContext) {
+    report("For live recording, open Thali Talk using localhost on the computer running Docker, or use an HTTPS link on another device. You can also try the sample recording or type.", true);
+    return;
+  }
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-    report("Microphone recording needs localhost or an HTTPS page. Try the sample recording.", true);
+    report("This browser does not support live recording on this page. Try a sample recording or type.", true);
     return;
   }
   if (state.permissionRequest) {
